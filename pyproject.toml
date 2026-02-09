@@ -1,5 +1,5 @@
 [project]
-name = "Bonsai_mcp"
+name = "iflow-mcp_jotaderodriguez-bonsai_mcp"
 version = "0.1.0"
 description = "A minimal MCP Server to illusrate the interaction between Bonsai BIM (Blender) and Claude."
 readme = "README.md"
@@ -13,6 +13,23 @@ authors = [
     {name = "JotaDeRodriguez"}
 ]
 license = {text = "MIT"}
+
 [project.urls]
 "Homepage" = "https://github.com/JotaDeRodriguez/Bonsai_mcp"
 "Bug Tracker" = "https://github.com/JotaDeRodriguez/Bonsai_mcp/issues"
+
+[project.scripts]
+bonsai-mcp = "tools:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+exclude = [
+    "*.md",
+    "uv.lock",
+    "dockerfile",
+    ".gitignore",
+]
